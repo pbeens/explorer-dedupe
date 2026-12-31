@@ -1,6 +1,6 @@
 [package]
 name = "explorer-dedupe"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Lightweight Windows 11 background utility that prevents duplicate File Explorer windows for the same folder"
 license = "MIT"

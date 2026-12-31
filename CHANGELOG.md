@@ -4,6 +4,14 @@ All notable changes to `explorer-dedupe` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-24
+
+### Added
+- **Website button (`src/window.rs`):** Added a **Website** button opening `https://peter.beens.ca/explorer-dedupe/` on the bottom row beside **☕ Buy Me a Coffee** (with full-width **Switch To Selected Folder** above).
+
+### Changed
+- Updated Inno Setup publisher URL (`installer/explorer-dedupe.iss`) to `https://peter.beens.ca/explorer-dedupe/`.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added

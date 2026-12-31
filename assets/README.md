@@ -21,5 +21,5 @@ Visual assets, application icons, and screenshots for `explorer-dedupe`.
 
 - [explorer-dedupe.ico](explorer-dedupe.ico) — Multi-resolution Windows application and installer icon (16/24/32/48/64/256 px), embedded as resource ID `1` via `build.rs`.
 - [explorer-dedupe.png](explorer-dedupe.png) — 256×256 PNG preview of the application icon.
-- [screenshot-main.png](screenshot-main.png) — Live screenshot of the `explorer-dedupe v1.0.0` native Windows 11 control window.
+- [screenshot-main.png](screenshot-main.png) — Live screenshot of the `explorer-dedupe v1.0.1` native Windows 11 control window.
 - [screenshot-dock-bar.png](screenshot-dock-bar.png) — Live screenshot of the optional always-on-top compact bottom-left dock bar.

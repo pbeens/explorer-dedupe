@@ -4,6 +4,13 @@ Reverse-chronological log of program-related user prompts for `explorer-dedupe`.
 
 ---
 
+## 2026-12-24T15:17:56-05:00 — Add Website button (`https://peter.beens.ca/explorer-dedupe/`) and cut v1.0.1
+
+- **Goal:** Add a Website button in the `explorer-dedupe` desktop app opening `https://peter.beens.ca/explorer-dedupe/`, update installer metadata URL, and package patch release `v1.0.1`.
+- **Summary:** Requested adding a link to the website `https://peter.beens.ca/explorer-dedupe/` inside the app.
+- **Hostname:** `XPS-8950`
+- **Technical Context:** Adding `IDC_WEBSITE` button beside `IDC_COFFEE` on the bottom row of `src/window.rs` (opening via `ShellExecuteW`), bumping `Cargo.toml` and `installer/explorer-dedupe.iss` to `1.0.1`, rebuilding `releases/1.0.1/explorer-dedupe-setup-1.0.1.exe`, refreshing screenshots, and updating `CHANGELOG.md`, `README.md`, `releases/README.md`, and `docs/index.html`.
+
 ## 2026-12-24T10:49:22-05:00 — Show friendly donation message pop-up before opening Buy Me a Coffee
 
 - **Goal:** Display a warm, encouraging message dialog when the user clicks Buy Me a Coffee, opening `https://buymeacoffee.com/pbeens` only if they confirm.

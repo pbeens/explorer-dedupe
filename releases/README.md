@@ -25,4 +25,5 @@ Versioned Windows 11 Setup installers for `explorer-dedupe`.
 
 ## Index
 
+- [1.0.1](1.0.1/) — Patch release adding Website button (`explorer-dedupe-setup-1.0.1.exe`, [RELEASE-NOTES.md](1.0.1/RELEASE-NOTES.md), SHA-256 checksum).
 - [1.0.0](1.0.0/) — Public Windows 11 release (`explorer-dedupe-setup-1.0.0.exe`, [RELEASE-NOTES.md](1.0.0/RELEASE-NOTES.md), SHA-256 checksum).

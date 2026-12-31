@@ -1,12 +1,12 @@
 ; Inno Setup script for explorer-dedupe (per-user Windows 11 installer)
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.0"
+  #define MyAppVersion "1.0.1"
 #endif
 
 #define MyAppName "explorer-dedupe"
 #define MyAppPublisher "Peter Beens"
-#define MyAppURL "https://pbeens.github.io/explorer-dedupe/"
+#define MyAppURL "https://peter.beens.ca/explorer-dedupe/"
 #define MyAppExeName "explorer-dedupe.exe"
 
 [Setup]

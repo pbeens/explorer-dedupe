@@ -4,13 +4,15 @@ A lightweight Windows 11 background utility that prevents duplicate File Explore
 
 When you open a folder that is already displayed in an existing File Explorer window or tab, `explorer-dedupe` activates that window (restoring it if minimized and switching directly to the matching tab) and safely closes the duplicate.
 
-![explorer-dedupe v1.0.0 control window](assets/screenshot-main.png)
+![explorer-dedupe v1.0.1 control window](assets/screenshot-main.png)
 
 ## Status
 
-**Current release:** **v1.0.0** (Rust + native Windows 11 APIs).
+**Current release:** **v1.0.1** (Rust + native Windows 11 APIs).
 
-`explorer-dedupe` ships as a per-user Windows 11 Setup installer ([`releases/1.0.0/explorer-dedupe-setup-1.0.0.exe`](releases/1.0.0/explorer-dedupe-setup-1.0.0.exe), ~2.1 MB, no admin rights required) wrapping a ~260 KB native executable.
+`explorer-dedupe` ships as a per-user Windows 11 Setup installer ([`releases/1.0.1/explorer-dedupe-setup-1.0.1.exe`](releases/1.0.1/explorer-dedupe-setup-1.0.1.exe), ~2.1 MB, no admin rights required) wrapping a ~260 KB native executable.
+
+Website: <https://peter.beens.ca/explorer-dedupe/>
 
 ## Features
 
@@ -24,7 +26,7 @@ When you open a folder that is already displayed in an existing File Explorer wi
 
 ## Installing & Running
 
-1. Download and run the per-user Windows 11 installer: [`releases/1.0.0/explorer-dedupe-setup-1.0.0.exe`](releases/1.0.0/explorer-dedupe-setup-1.0.0.exe) (installs to `%LOCALAPPDATA%\Programs\explorer-dedupe` without admin rights, adds Start Menu shortcuts, and uninstalls cleanly from **Settings → Apps**).
+1. Download and run the per-user Windows 11 installer: [`releases/1.0.1/explorer-dedupe-setup-1.0.1.exe`](releases/1.0.1/explorer-dedupe-setup-1.0.1.exe) (installs to `%LOCALAPPDATA%\Programs\explorer-dedupe` without admin rights, adds Start Menu shortcuts, and uninstalls cleanly from **Settings → Apps**).
 2. Or build from source (see [Compiling](#compiling)) and launch `target\release\explorer-dedupe.exe`.
 3. Minimize the window to keep it on the taskbar, or check **Always-on-top compact bar (bottom-left; hover or click)** to dock it just above the bottom-left corner of the taskbar.
 

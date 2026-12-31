@@ -52,9 +52,9 @@ const EM_SETCUEBANNER: u32 = 0x1501;
 const WM_MOUSEHOVER: u32 = 0x02A1;
 
 const MAIN_W: i32 = 468;
-const MAIN_H: i32 = 486;
+const MAIN_H: i32 = 522;
 const MIN_MAIN_W: i32 = 430;
-const MIN_MAIN_H: i32 = 420;
+const MIN_MAIN_H: i32 = 456;
 const DOCK_W: i32 = 216;
 const DOCK_H: i32 = 30;
 
@@ -73,7 +73,9 @@ const IDC_FOLDER_LIST: isize = 2011;
 const IDC_SWITCH_TO: isize = 2012;
 const IDC_COMPACT_BAR_CHECK: isize = 2013;
 const IDC_COFFEE: isize = 2014;
+const IDC_WEBSITE: isize = 2015;
 const COFFEE_URL: &str = "https://buymeacoffee.com/pbeens";
+const WEBSITE_URL: &str = "https://peter.beens.ca/explorer-dedupe/";
 
 fn app_title(paused: bool) -> String {
     let ver = env!("CARGO_PKG_VERSION");
@@ -101,6 +103,7 @@ struct WindowRuntime {
     refresh_btn_hwnd: HWND,
     folder_list_hwnd: HWND,
     switch_btn_hwnd: HWND,
+    website_btn_hwnd: HWND,
     coffee_btn_hwnd: HWND,
     font: HFONT,
     icon_big: HICON,
@@ -256,6 +259,7 @@ fn layout_child_controls(main_hwnd: HWND) {
             rt.refresh_btn_hwnd,
             rt.folder_list_hwnd,
             rt.switch_btn_hwnd,
+            rt.website_btn_hwnd,
             rt.coffee_btn_hwnd,
         ))
     });
@@ -274,6 +278,7 @@ fn layout_child_controls(main_hwnd: HWND) {
         refresh_btn_hwnd,
         folder_list_hwnd,
         switch_btn_hwnd,
+        website_btn_hwnd,
         coffee_btn_hwnd,
     )) = handles
     else {
@@ -291,11 +296,11 @@ fn layout_child_controls(main_hwnd: HWND) {
     let search_w = (full_w - refresh_w - 8).max(120);
 
     let list_top = 302;
+    let footer_h = 28;
     let switch_h = 28;
-    let switch_y = (ch - pad - switch_h).max(list_top + 60);
+    let footer_y = (ch - pad - footer_h).max(list_top + 96);
+    let switch_y = footer_y - 8 - switch_h;
     let list_h = (switch_y - 8 - list_top).max(52);
-    let coffee_w = 148;
-    let switch_w = (full_w - coffee_w - gap).max(160);
 
     unsafe {
         let _ = MoveWindow(status_hwnd, pad, 14, full_w, 20, true);
@@ -311,15 +316,9 @@ fn layout_child_controls(main_hwnd: HWND) {
         let _ = MoveWindow(search_edit_hwnd, pad, 268, search_w, 26, true);
         let _ = MoveWindow(refresh_btn_hwnd, pad + search_w + 8, 268, refresh_w, 26, true);
         let _ = MoveWindow(folder_list_hwnd, pad, list_top, full_w, list_h, true);
-        let _ = MoveWindow(switch_btn_hwnd, pad, switch_y, switch_w, switch_h, true);
-        let _ = MoveWindow(
-            coffee_btn_hwnd,
-            pad + switch_w + gap,
-            switch_y,
-            coffee_w,
-            switch_h,
-            true,
-        );
+        let _ = MoveWindow(switch_btn_hwnd, pad, switch_y, full_w, switch_h, true);
+        let _ = MoveWindow(website_btn_hwnd, pad, footer_y, half_w, footer_h, true);
+        let _ = MoveWindow(coffee_btn_hwnd, right_x, footer_y, right_w, footer_h, true);
     }
 }
 
@@ -901,6 +900,18 @@ unsafe extern "system" fn main_wnd_proc(
                 IDC_SWITCH_TO => {
                     activate_selected_folder();
                 }
+                IDC_WEBSITE => {
+                    let verb = to_wide_null("open");
+                    let url = to_wide_null(WEBSITE_URL);
+                    ShellExecuteW(
+                        hwnd,
+                        PCWSTR(verb.as_ptr()),
+                        PCWSTR(url.as_ptr()),
+                        PCWSTR::null(),
+                        PCWSTR::null(),
+                        SW_SHOW,
+                    );
+                }
                 IDC_COFFEE => {
                     WINDOW_RUNTIME.with(|cell| {
                         if let Some(rt) = cell.borrow_mut().as_mut() {
@@ -1361,10 +1372,28 @@ pub fn run_taskbar_window(start_minimized: bool) -> windows::core::Result<()> {
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | WINDOW_STYLE(BS_PUSHBUTTON as u32),
             16,
             406,
-            262,
+            420,
             28,
             hwnd,
             HMENU(IDC_SWITCH_TO as *mut _),
+            hinstance,
+            None,
+        )?
+    };
+
+    let website_label = to_wide_null("Website");
+    let website_btn_hwnd = unsafe {
+        CreateWindowExW(
+            WINDOW_EX_STYLE::default(),
+            PCWSTR(button_cls.as_ptr()),
+            PCWSTR(website_label.as_ptr()),
+            WS_CHILD | WS_VISIBLE | WS_TABSTOP | WINDOW_STYLE(BS_PUSHBUTTON as u32),
+            16,
+            442,
+            205,
+            28,
+            hwnd,
+            HMENU(IDC_WEBSITE as *mut _),
             hinstance,
             None,
         )?
@@ -1377,9 +1406,9 @@ pub fn run_taskbar_window(start_minimized: bool) -> windows::core::Result<()> {
             PCWSTR(button_cls.as_ptr()),
             PCWSTR(coffee_label.as_ptr()),
             WS_CHILD | WS_VISIBLE | WS_TABSTOP | WINDOW_STYLE(BS_PUSHBUTTON as u32),
-            288,
-            406,
-            148,
+            231,
+            442,
+            205,
             28,
             hwnd,
             HMENU(IDC_COFFEE as *mut _),
@@ -1403,6 +1432,7 @@ pub fn run_taskbar_window(start_minimized: bool) -> windows::core::Result<()> {
         refresh_btn_hwnd,
         folder_list_hwnd,
         switch_btn_hwnd,
+        website_btn_hwnd,
         coffee_btn_hwnd,
     ] {
         set_control_font(ctrl, font);
@@ -1439,6 +1469,7 @@ pub fn run_taskbar_window(start_minimized: bool) -> windows::core::Result<()> {
             refresh_btn_hwnd,
             folder_list_hwnd,
             switch_btn_hwnd,
+            website_btn_hwnd,
             coffee_btn_hwnd,
             font,
             icon_big,
